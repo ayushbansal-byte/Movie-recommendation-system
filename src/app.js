@@ -32,8 +32,21 @@ app.use(morgan('dev'));
 // 2. Custom request logger middleware (covers "Custom Middleware" syllabus item)
 app.use(requestLogger);
 
-// 2. CORS – allow the same-origin frontend (and optionally a dev Vite server)
-app.use(cors({ origin: '*' }));
+// 2. CORS – allow the Vercel frontend in production, everything in dev
+const allowedOrigins = process.env.CLIENT_ORIGIN
+  ? process.env.CLIENT_ORIGIN.split(',').map(o => o.trim())
+  : ['*'];
+
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      cb(null, true);
+    } else {
+      cb(new Error(`CORS: origin ${origin} not allowed`));
+    }
+  },
+  credentials: true,
+}));
 
 // 3. Body parsing  (covers "Body Parsing" syllabus item)
 app.use(express.json());

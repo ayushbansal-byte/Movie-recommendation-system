@@ -521,6 +521,35 @@ body {
   border-radius: 24px;
 }
 
+/* z-index 5 — play button (shown on hover) */
+.swiper-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: background 0.15s, transform 0.15s, opacity 0.15s;
+}
+.swiper-card:hover .swiper-play-btn { opacity: 1; }
+.swiper-play-btn:hover {
+  background: rgba(229,9,20,0.9);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
 /* Action buttons */
 .swiper-actions {
   display: flex;

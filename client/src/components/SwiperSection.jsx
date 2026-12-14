@@ -11,6 +11,7 @@
 import React, { useState } from 'react';
 import api from '../api/axios';
 import MovieCard from './MovieCard';
+import TrailerModal from './TrailerModal';
 import { useWatchlist } from '../context/WatchlistContext';
 
 const PHASE = { INTRO: 'intro', DECK: 'deck', SUMMARY: 'summary' };
@@ -23,6 +24,7 @@ export default function SwiperSection() {
   const [imgErr,  setImgErr]  = useState(false);
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState(null);
+  const [trailerMovie, setTrailerMovie] = useState(null);
 
   // Sync likes with global watchlist
   const { toggleLike, isLiked } = useWatchlist();
@@ -96,6 +98,15 @@ export default function SwiperSection() {
                 )}
               </div>
               <span className="swiper-genre-badge">{current.genre}</span>
+              {current.trailerKey && (
+                <button
+                  className="swiper-play-btn"
+                  onClick={e => { e.stopPropagation(); setTrailerMovie(current); }}
+                  aria-label={`Play ${current.title} trailer`}
+                >
+                  ▶
+                </button>
+              )}
               <div className="swiper-overlay">
                 <h3>{current.title}</h3>
                 <p className="swiper-meta">{current.year} · {current.audio}</p>
@@ -135,6 +146,18 @@ export default function SwiperSection() {
             Swipe again ›
           </button>
         </div>
+      )}
+
+      {trailerMovie && (
+        <TrailerModal
+          trailerKey={trailerMovie.trailerKey}
+          title={trailerMovie.title}
+          description={trailerMovie.description}
+          year={trailerMovie.year}
+          genre={trailerMovie.genre}
+          rating={trailerMovie.rating}
+          onClose={() => setTrailerMovie(null)}
+        />
       )}
     </section>
   );

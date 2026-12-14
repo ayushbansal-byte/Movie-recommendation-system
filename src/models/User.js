@@ -1,7 +1,6 @@
 /**
  * models/User.js  –  Mongoose User model
  *
- * Covers (Unit 5):
  *   Schemas · Models · Validation · Mongoose Middleware (pre-save hook) ·
  *   Virtuals · Static Methods · Custom Errors · Password Hashing
  */

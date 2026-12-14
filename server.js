@@ -1,8 +1,6 @@
 /**
  * server.js  –  Movie Mania  –  Entry point
  *
- * Covers (Unit 5): MongoDB Setup · Mongoose connection
- * Covers (Unit 7): Environment Variables
  */
 
 'use strict';

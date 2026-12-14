@@ -71,6 +71,10 @@ const movieSchema = new mongoose.Schema(
       maxlength: [1000, 'Description cannot exceed 1000 characters'],
       default: '',
     },
+    trailerKey: {
+      type:    String,   // YouTube video key e.g. "dQw4w9WgXcQ"
+      default: '',
+    },
     addedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref:  'User',           // Referencing (Unit 5) – populate example
